@@ -60,6 +60,8 @@ Copy the `handoff/` folder into your runtime's skills directory:
 
 Then say a trigger phrase (full list in the [skill](skills/handoff/SKILL.md), English + 中文), or `/handoff` on runtimes with slash commands.
 
+**Verified so far:** installed and trigger-tested on ZCode; installed on DSH (same directory layout). Trigger behavior is runtime-dependent — see [Known limitations](#known-limitations).
+
 ## What makes it different
 
 Compared with state-dump / transcript-dump handoff tools:
@@ -93,6 +95,7 @@ The skill also monitors itself: handoff documents growing across consecutive gen
 
 - Single-writer assumption: two parallel windows on one project will overwrite each other's `HANDOFF.md`.
 - The handoff document stays uncommitted by default (gitignore it). Committing it — for a team or human handoff — is opt-in.
+- Trigger phrases are runtime-dependent: what fires in one agent may not fire in another. The universal fallback works everywhere — paste `read HANDOFF.md, do step 1 of "Next step"` into any agent.
 
 ## License
 

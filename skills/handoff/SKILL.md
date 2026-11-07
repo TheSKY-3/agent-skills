@@ -1,6 +1,10 @@
 ---
 name: handoff
 description: Use when the user signals a handoff or asks to resume one. Write-side triggers (produce the handoff file): handoff, save progress, wrap up, switching to a new window, context is running out, write it down so I can take this with me. Resume-side triggers (continue earlier work): pick up where we left off, continue from last session, resume from the handoff, follow the handoff, read HANDOFF, read the handoff file, restore progress, what was I doing last time. Also use when a new session must pick up unfinished work from an earlier one. 中文触发词——写侧：交接、交接一下、换窗口、保存进度、上下文快满了、整理一份我带走、先记下来；读侧：接着上次做、接着做、继续之前那个、跟着交接继续、按交接来、从交接继续、读 HANDOFF、读交接、恢复进度、上次那个。
+license: MIT
+metadata:
+  author: TheSKY-3
+  repository: https://github.com/TheSKY-3/agent-skills
 ---
 
 # Session Handoff (HANDOFF)
