@@ -1,24 +1,37 @@
+<div align="center">
+
 # agent-skills
 
-> Battle-tested skills for AI coding agents. Disciplines, not prompt dumps.
+**Battle-tested skills for AI coding agents. Disciplines, not prompt dumps.**
+
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Format: Agent Skills](https://img.shields.io/badge/format-agentskills.io-8A2BE2)](https://agentskills.io)
+[![skill: handoff](https://img.shields.io/badge/skill-handoff%20v0.1.2-2ea44f)](CHANGELOG.md)
+
+*One file. Any agent. The next window picks up exactly where the last one stopped.*
 
 可复用的 AI Agent 技能合集——从真实使用中打磨出来的工作纪律，而非一次性提示词。
 
-## Skills
+</div>
 
-| Skill | What it does |
-|---|---|
-| **[handoff](skills/handoff/SKILL.md)** | Session-to-session handoff: persist a work session into one `HANDOFF.md`, resume it in any new window, any agent — without context loss, and without the document growing out of control. |
-
-## The problem
+## Why
 
 AI coding sessions end badly. The context compacts, the window closes, and tomorrow's fresh session knows nothing. "Continue" means nothing to an agent that wasn't there.
 
 Most fixes **dump state**: git metadata, prompt logs, task lists. A dump is not a handoff — the successor still doesn't know what "done" means, what was verified versus merely written, or which of four open threads to pull first.
 
-`handoff` is a **discipline**, not a dump.
+`handoff` is a **discipline**, not a dump. Its whole quality bar is one testable question:
+
+> **Could someone who reads only `HANDOFF.md` do the next step correctly — without touching the old session, without asking the original author — and know exactly what "done" means?**
 
 ## How it works, in 60 seconds
+
+```mermaid
+flowchart LR
+    A["Window N<br/>working session"] -->|"say: handoff · 交接"| B["HANDOFF.md<br/>one file at the project root<br/>.handoff/ keeps past generations"]
+    B -->|"say: pick up where we left off · 按交接继续"| C["Window N+1<br/>fresh session<br/>verify → announce → continue"]
+    C -.->|"next handoff overwrites in place<br/>generation N+1 ≤ N"| B
+```
 
 **Write side** — say `handoff`, `save progress`, `context is running out`:
 
@@ -38,7 +51,7 @@ then snapshots the previous version to `.handoff/` and answers with exactly one 
 Handoff complete: read /path/to/project/HANDOFF.md, do step 1 of "Next step".
 ```
 
-**Resume side** — open a new window, say `pick up where we left off`, or just paste that line:
+**Resume side** — open a new window, say `pick up where we left off`, or 中文触发词（`按交接继续`、`接着上次做`）:
 
 the agent reads the file, **verifies claims against reality before acting** (line numbers exist? same workspace? background jobs alive?), announces the exact action, and starts.
 
@@ -46,7 +59,13 @@ the agent reads the file, **verifies claims against reality before acting** (lin
 
 ## Install
 
-Copy the `handoff/` folder into your runtime's skills directory:
+One command with the standard installer (verified against this repo):
+
+```bash
+npx skills add TheSKY-3/agent-skills
+```
+
+Or copy the `handoff/` folder into your runtime's skills directory:
 
 | Runtime | Personal | Project-level |
 |---|---|---|
@@ -56,11 +75,9 @@ Copy the `handoff/` folder into your runtime's skills directory:
 | DSH | `~/.dsh/skills/` | `.dsh/skills/` |
 | Shared across runtimes | `~/.agents/skills/` | `.agents/skills/` |
 
-**No skill system?** Nothing to install — the file is the interface; see [How it works](#how-it-works-in-60-seconds).
-
 Then say a trigger phrase (full list in the [skill](skills/handoff/SKILL.md), English + 中文), or `/handoff` on runtimes with slash commands.
 
-**Verified so far:** installed and trigger-tested on ZCode; installed on DSH (same directory layout). Trigger behavior is runtime-dependent — see [Known limitations](#known-limitations).
+**Verified so far:** installed and trigger-tested on ZCode; installed on DSH (same directory layout); `npx skills add` discovers and installs from this repo. Trigger behavior is runtime-dependent — see [Known limitations](#known-limitations).
 
 ## What makes it different
 
@@ -77,6 +94,22 @@ Compared with state-dump / transcript-dump handoff tools:
 ## See a real one
 
 [examples/handoff-example.md](examples/handoff-example.md) — a filled generation-3 handoff for a fictional price-audit project, showing every section of the template in action.
+
+The flavor, in ten lines:
+
+```markdown
+> Generation 3 | previous: `.handoff/HANDOFF-2026-10-30-1712.md`
+> Handoff at 2026-10-31 21:40 | workspace D:\work\sku-price-audit | branch feat/refund-flag
+
+## 0. Status in one sentence
+Diff engine done and verified on the demo subset; blocked on refund-row matching —
+duplicate refund ids in the platform export make naive joins over-count flagged rows by ~1.8%.
+
+## 3. Key decisions
+- **Dedup refunds by (order_id, amount, time-bucket), not refund_id** — the platform export
+  re-issues the same refund_id after partial retries; rejected refund_id-only (over-counts,
+  the generation-2 bug).
+```
 
 ## How this skill evolves
 
