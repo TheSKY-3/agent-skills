@@ -1,7 +1,7 @@
 # HANDOFF · sku-price-audit (for the next window)
 
-> Generation 3 | previous: `.handoff/HANDOFF-2026-10-30-1712.md`
-> Read this and keep working. Authoritative sources: `docs/column-map.md`, `README.md`; this file is the entry point and snapshot — when it conflicts with the code or the actual state, the actual state wins.
+> Generation 3 | previous: `.handoff/HANDOFF-2026-10-31-214025.md`
+> Use this snapshot to find the task and the relevant sources. Current user instructions and verified workspace state govern what to do next. Sources to check include `docs/column-map.md` and `README.md`.
 > Handoff at 2026-10-31 21:40 | workspace D:\work\sku-price-audit | branch feat/refund-flag
 
 ## 0. Status in one sentence
@@ -31,7 +31,7 @@ Diff engine done and verified on the demo subset; blocked on refund-row matching
 | `docs/column-map.md` | Sole authority for column names & units across the two sources | §3 mapping table; "amount" is in fen, not yuan |
 | `docs/platform-export-notes.md` | Documents export quirks (retry-duplicated refund rows) | retry window; encoding gotchas |
 | `src/matcher/refunds.py` | The unverified change lives here | dedup key + `dedupe_refunds()` |
-| `.handoff/HANDOFF-2026-10-30-1712.md` | Generation 2: why the loader grew an encoding branch | only if loader behavior surprises you |
+| `.handoff/HANDOFF-2026-10-31-214025.md` | Generation 2: why the loader grew an encoding branch | only if loader behavior surprises you |
 
 ## 5. How to verify
 ```bash
@@ -45,7 +45,7 @@ Metrics: failed count = 0; row count = 18,204 (fixed subset, exact); discrepancy
 ## 6. Environment & uncommitted state
 - Workspace D:\work\sku-price-audit, branch `feat/refund-flag`, uncommitted: `src/matcher/refunds.py`, `tests/test_refunds.py` (do not push until the §5 metrics are rerun)
 - Background jobs: none (nightly sync job `sync-4471` finished 10-30 23:58, output at `data/exports/20261030/`)
-- Temporary authorizations: none
+- Temporary authorizations recorded at handoff: none
 
 ## 7. Red lines (violating any = incident)
 1. Never write back to `data/exports/**` — it is the platform system of record; this tool reads only.
@@ -57,12 +57,13 @@ Metrics: failed count = 0; row count = 18,204 (fixed subset, exact); discrepancy
 
 ## 9. Next step (the single action)
 Rerun full-subset metrics for the refund-dedup change: `python -m sku_price_audit run --subset full --out out/full.csv`, then `python -m sku_price_audit check --out out/full.csv --baseline data/demo/manual_audit.csv` (dedup implementation at `src/matcher/refunds.py:47`)
-Done when: discrepancy rate in [13.7%, 14.7%] and refund-flagged rows ≤ 1.9% of total rows; then commit the two uncommitted files.
+Done when: discrepancy rate in [13.7%, 14.7%] and refund-flagged rows ≤ 1.9% of total rows.
 
 ## 10. Then, in order
-1. Finish the md renderer column alignment (`src/report/md.py:31`)
-2. Wire `--format md` into the CLI
-3. README quickstart + first public release of this repo
+1. Commit the two uncommitted files if current authorization covers the commit.
+2. Finish the md renderer column alignment (`src/report/md.py:31`)
+3. Wire `--format md` into the CLI
+4. README quickstart + first public release of this repo
 
 ## 11. Retrieval fingerprints (optional)
 `sku-price-audit`, `dedupe_refunds`, `discrepancy_rate=14.2`

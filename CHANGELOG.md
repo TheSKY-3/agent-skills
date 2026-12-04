@@ -3,6 +3,17 @@
 All notable changes to this repository are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versioning follows [SemVer](https://semver.org/) applied **per skill**: trigger-word fixes bump the patch, discipline changes bump the minor, breaking template changes bump the major.
 
+## [Unreleased]
+
+### Changed
+
+- **`handoff`** activates for explicit cross-session requests. Bare requests to continue follow the active conversation.
+- Resume checks current workspace state and authorization for the next action. Recorded approvals are historical context.
+
+### Fixed
+
+- Snapshot names include seconds and use a numbered suffix on collision. Older snapshot paths remain readable.
+
 ## [0.1.0] - 2026-11-01
 
 ### Added
@@ -33,6 +44,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); ver
   - SKILL.md frontmatter now declares `license: MIT` and `metadata` (author, repository) per the [Agent Skills specification](https://agentskills.io/specification).
   - README: install section notes verified runtimes (ZCode: install + trigger; DSH: install); Known limitations now states that trigger phrases are runtime-dependent, with the universal fallback (`read HANDOFF.md, do step 1 of "Next step"`).
 
+[Unreleased]: https://github.com/TheSKY-3/agent-skills/compare/v0.1.2...main
 [0.1.2]: https://github.com/TheSKY-3/agent-skills/releases/tag/v0.1.2
 [0.1.1]: https://github.com/TheSKY-3/agent-skills/releases/tag/v0.1.1
 [0.1.0]: https://github.com/TheSKY-3/agent-skills/releases/tag/v0.1.0

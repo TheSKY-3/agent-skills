@@ -22,20 +22,20 @@ Most fixes **dump state**: git metadata, prompt logs, task lists. A dump is not 
 
 `handoff` is a **discipline**, not a dump. Its whole quality bar is one testable question:
 
-> **Could someone who reads only `HANDOFF.md` do the next step correctly — without touching the old session, without asking the original author — and know exactly what "done" means?**
+> **Does `HANDOFF.md` give the next session enough information to identify and verify the next step, carry it out when authorized, and know when it is done?**
 
 ## How it works, in 60 seconds
 
 ```mermaid
 flowchart LR
-    A["Window N<br/>working session"] -->|"say: handoff · 交接"| B["HANDOFF.md<br/>one file at the project root<br/>.handoff/ keeps past generations"]
-    B -->|"say: pick up where we left off · 按交接继续"| C["Window N+1<br/>fresh session<br/>verify → announce → continue"]
+    A["Window N<br/>working session"] -->|"say: write a handoff · 交接一下"| B["HANDOFF.md<br/>one file at the project root<br/>.handoff/ keeps past generations"]
+    B -->|"say: resume from the handoff · 按交接继续"| C["Window N+1<br/>fresh session<br/>verify → announce → continue"]
     C -.->|"next handoff overwrites in place<br/>generation N+1 ≤ N"| B
 ```
 
-**Write side** — say `handoff`, `save progress`, `context is running out`:
+**Write side** — say `write a handoff`, `save progress for the next window`, or `交接一下`:
 
-the agent stops and writes **one file** — `HANDOFF.md` at the project root — containing:
+the agent drafts `HANDOFF.md` for the project root. It includes
 
 - goal + a *verifiable* done checklist
 - four-way status (done & verified / changed but unverified / in progress / not started) — `written` ≠ `done`
@@ -45,17 +45,17 @@ the agent stops and writes **one file** — `HANDOFF.md` at the project root —
 - environment: branch, uncommitted files, background jobs, temporary authorizations
 - the single next step, with a completion flag
 
-then snapshots the previous version to `.handoff/` and answers with exactly one line:
+Before replacing `HANDOFF.md`, the agent saves the previous version to a unique path under `.handoff/`. After the write succeeds, it replies with one line.
 
 ```
-Handoff complete: read /path/to/project/HANDOFF.md, do step 1 of "Next step".
+Handoff complete: read /path/to/project/HANDOFF.md, follow "Next step".
 ```
 
-**Resume side** — open a new window, say `pick up where we left off`, or 中文触发词（`按交接继续`、`接着上次做`）:
+**Resume side** — open a new window and say `resume from the handoff` or `按交接继续`:
 
-the agent reads the file, **verifies claims against reality before acting** (line numbers exist? same workspace? background jobs alive?), announces the exact action, and starts.
+the agent reads the file and verifies the workspace, branch, and pending work. It follows current user instructions and uses any recorded approvals as history. A bare `continue` or `接着做` follows the current conversation when the task is clear.
 
-**No skill system? It still works.** The file is the interface: `read HANDOFF.md, do step 1 of Next step` is a plain instruction any agent can execute.
+**No skill system? It still works.** The file is the interface: `read HANDOFF.md, follow Next step` is a plain instruction any agent can execute.
 
 ## Install
 
@@ -98,7 +98,7 @@ Compared with state-dump / transcript-dump handoff tools:
 The flavor, in ten lines:
 
 ```markdown
-> Generation 3 | previous: `.handoff/HANDOFF-2026-10-30-1712.md`
+> Generation 3 | previous: `.handoff/HANDOFF-2026-10-31-214025.md`
 > Handoff at 2026-10-31 21:40 | workspace D:\work\sku-price-audit | branch feat/refund-flag
 
 ## 0. Status in one sentence
@@ -128,7 +128,7 @@ The skill also monitors itself: handoff documents growing across consecutive gen
 
 - Single-writer assumption: two parallel windows on one project will overwrite each other's `HANDOFF.md`.
 - The handoff document stays uncommitted by default (gitignore it). Committing it — for a team or human handoff — is opt-in.
-- Trigger phrases are runtime-dependent: what fires in one agent may not fire in another. The universal fallback works everywhere — paste `read HANDOFF.md, do step 1 of "Next step"` into any agent.
+- Trigger phrases are runtime-dependent: what fires in one agent may not fire in another. The universal fallback works everywhere — paste `read HANDOFF.md, follow "Next step"` into any agent.
 
 ## License
 
